@@ -1,9 +1,4 @@
-# -*- coding: utf-8 -*-
-"""
-ربات تلگرام فمیلی MTA
-نصب:  pip install pyTelegramBotAPI
-اجرا: python bot.py
-"""
+
 import copy
 import functools
 import json
@@ -16,20 +11,17 @@ from html import escape as esc
 import telebot
 from telebot import types
 
-# ============================================================
-#                         تنظیمات
-# ============================================================
 TOKEN = os.environ.get("BOT_TOKEN", "9168129141:AAG1ogZaGkaif_SCEAczpoEtLW1jsKcr23A")
 
 # آیدی عددی ادمین‌ها. با دستور /myid تو همین ربات آیدی خودت رو بگیر.
 # هر ادمین باید حداقل یه بار ربات رو /start کرده باشه وگرنه پیام‌ها بهش نمیرسه.
-_env_admins = os.environ.get("ADMIN_IDS", "")
+_env_admins = os.environ.get("Surena_Yadsar", "")
 ADMIN_IDS = [int(x) for x in _env_admins.replace(" ", "").split(",") if x.isdigit()] or [
     123456789,  # <-- آیدی عددی خودت رو اینجا بذار
 ]
 
-FAMILY_NAME = "اسم فمیلی"
-SERVER_NAME = "اسم سرور"
+FAMILY_NAME = "Dozdi Clan"
+SERVER_NAME = "Rockstarmta"
 SERVER_IP = "127.0.0.1"
 SERVER_PORT = 22003
 
@@ -39,7 +31,7 @@ SERVER_PORT = 22003
 CONNECT_URL = ""
 
 # رنک‌ها به ترتیب اهمیت (برای مرتب‌سازی لیست اعضا). رنک جدید هم میتونی با /setrank بدی.
-RANKS = ["لیدر", "معاون", "عضو ارشد", "عضو", "تازه‌وارد"]
+RANKS = ["Leader", "Co_Leader", "عضو ارشد", "عضو", "تازه‌وارد"]
 DEFAULT_RANK = "عضو"
 
 DEFAULT_RULES = (
@@ -61,7 +53,7 @@ FAQS = [
 # لینک‌ها: (عنوان، آدرس). اونایی که YOUR_ دارن نمایش داده نمیشن تا وقتی عوضشون کنی.
 LINKS = [
     ("💬 دیسکورد", "https://discord.gg/YOUR_INVITE"),
-    ("📢 کانال تلگرام", "https://t.me/YOUR_CHANNEL"),
+    ("📢 کانال تلگرام", "https://t.me/bloody_clan"),
     ("▶️ یوتیوب", "https://youtube.com/@YOUR_CHANNEL"),
 ]
 
